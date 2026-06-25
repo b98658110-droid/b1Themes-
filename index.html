@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar Notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F3EC;
+    --paper-raised:#FBF8F2;
+    --ink:#1F2A44;
+    --ink-soft:#4B5468;
+    --amber:#C8762A;
+    --amber-deep:#A65E1C;
+    --green:#5B7A5E;
+    --red:#A14B43;
+    --rule:#DCD3C2;
+    --rule-strong:#C9BCA3;
+    --shadow:rgba(31,42,68,0.08);
+    --radius:14px;
+    --maxw:880px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(31,42,68,0.035) 1px, transparent 1px);
+    background-size:22px 22px;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  /* ---------- Skip / focus ---------- */
+  :focus-visible{
+    outline:3px solid var(--amber);
+    outline-offset:2px;
+    border-radius:4px;
+  }
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    position:sticky;
+    top:0;
+    z-index:60;
+    background:rgba(247,243,236,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  .header-inner{
+    max-width:1080px;
+    margin:0 auto;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .burger-btn{
+    width:46px;
+    height:46px;
+    border-radius:10px;
+    border:1px solid var(--rule-strong);
+    background:var(--paper-raised);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:background .2s, transform .15s;
+  }
+  .burger-btn:hover{background:#fff;}
+  .burger-btn:active{transform:scale(0.95);}
+  .burger-btn span{
+    display:block;
+    width:20px;
+    height:2px;
+    background:var(--ink);
+    border-radius:2px;
+    transition:transform .25s, opacity .25s;
+  }
+  .burger-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger-btn.open span:nth-child(2){opacity:0;}
+  .burger-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  .brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.01em;
+  }
+  .brand .accent{color:var(--amber-deep);}
+  .brand-sub{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:2px;
+  }
+
+  /* ---------- Nav drawer ---------- */
+  .nav-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(20,24,38,0.38);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s;
+    z-index:70;
+  }
+  .nav-overlay.show{opacity:1; pointer-events:auto;}
+
+  .nav-drawer{
+    position:fixed;
+    top:0;
+    left:0;
+    height:100%;
+    width:min(340px, 86vw);
+    background:var(--paper-raised);
+    border-right:1px solid var(--rule);
+    transform:translateX(-104%);
+    transition:transform .3s cubic-bezier(.2,.8,.2,1);
+    z-index:80;
+    display:flex;
+    flex-direction:column;
+    box-shadow:8px 0 30px rgba(31,42,68,0.18);
+  }
+  .nav-drawer.open{transform:translateX(0);}
+
+  .nav-drawer-head{
+    padding:20px 22px 14px;
+    border-bottom:1px solid var(--rule);
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .nav-drawer-head h2{
+    font-family:'Fraunces',serif;
+    font-size:1.05rem;
+    font-weight:600;
+    margin:0 0 4px;
+  }
+  .nav-drawer-head p{
+    margin:0;
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+  .nav-close{
+    background:none;
+    border:none;
+    font-size:1.4rem;
+    line-height:1;
+    cursor:pointer;
+    color:var(--ink-soft);
+    padding:2px 6px;
+    border-radius:6px;
+  }
+  .nav-close:hover{color:var(--ink); background:var(--rule);}
+
+  .nav-list{
+    list-style:none;
+    margin:0;
+    padding:10px 10px 22px;
+    overflow-y:auto;
+    flex:1;
+  }
+  .nav-list li + li{margin-top:2px;}
+  .nav-list a{
+    display:flex;
+    align-items:baseline;
+    gap:11px;
+    text-decoration:none;
+    padding:10px 12px;
+    border-radius:9px;
+    font-size:0.92rem;
+    color:var(--ink);
+    transition:background .15s, padding-left .15s;
+  }
+  .nav-list a:hover{background:rgba(200,118,42,0.1); padding-left:16px;}
+  .nav-list a.active{background:rgba(200,118,42,0.14); color:var(--amber-deep); font-weight:600;}
+  .nav-num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    color:var(--amber-deep);
+    flex-shrink:0;
+    width:1.6em;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:54px 22px 30px;
+  }
+  .hero-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.74rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--amber-deep);
+    background:rgba(200,118,42,0.1);
+    border:1px solid rgba(200,118,42,0.3);
+    padding:5px 12px;
+    border-radius:30px;
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(2rem, 5vw, 2.9rem);
+    line-height:1.12;
+    margin:0 0 14px;
+  }
+  .hero p.lead{
+    font-size:1.02rem;
+    color:var(--ink-soft);
+    max-width:560px;
+    margin:0 0 26px;
+  }
+
+  .quick-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(150px,1fr));
+    gap:8px;
+  }
+  .quick-grid a{
+    text-decoration:none;
+    border:1px solid var(--rule-strong);
+    background:var(--paper-raised);
+    border-radius:10px;
+    padding:10px 12px;
+    font-size:0.82rem;
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    color:var(--ink);
+    transition:transform .15s, border-color .15s, box-shadow .15s;
+  }
+  .quick-grid a:hover{
+    border-color:var(--amber);
+    transform:translateY(-2px);
+    box-shadow:0 6px 14px var(--shadow);
+  }
+  .quick-grid .nav-num{width:auto;}
+
+  /* ---------- Main / topics ---------- */
+  main{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:10px 22px 80px;
+  }
+
+  .topic{
+    scroll-margin-top:84px;
+    background:var(--paper-raised);
+    border:1px solid var(--rule);
+    border-radius:18px;
+    padding:34px clamp(18px,4vw,40px) 38px;
+    margin-bottom:34px;
+    position:relative;
+    box-shadow:0 2px 0 var(--rule), 0 14px 30px -18px var(--shadow);
+  }
+  .topic::before{
+    content: attr(data-num);
+    position:absolute;
+    top:-16px;
+    left:clamp(18px,4vw,40px);
+    background:var(--amber);
+    color:#fff;
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:0.78rem;
+    padding:5px 11px;
+    border-radius:8px;
+    box-shadow:0 4px 10px rgba(200,118,42,0.35);
+  }
+
+  .topic h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(1.35rem, 3.4vw, 1.7rem);
+    margin:6px 0 22px;
+    padding-bottom:14px;
+    border-bottom:2px solid var(--rule);
+    color:var(--ink);
+  }
+
+  .topic h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.18rem;
+    margin:30px 0 12px;
+    color:var(--amber-deep);
+  }
+  .topic h3:first-of-type{margin-top:6px;}
+
+  .topic h4.sub{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:0.95rem;
+    margin:22px 0 10px;
+    color:var(--ink);
+  }
+
+  .topic p{margin:0 0 12px; color:var(--ink-soft);}
+  .topic p.note{color:var(--ink); }
+
+  .usage-list{
+    margin:0 0 16px;
+    padding-left:0;
+    list-style:none;
+  }
+  .usage-list li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:7px;
+    color:var(--ink-soft);
+  }
+  .usage-list li::before{
+    content:'';
+    position:absolute;
+    left:2px;
+    top:0.62em;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--amber);
+  }
+
+  /* formula block */
+  .formula{
+    font-family:'JetBrains Mono', monospace;
+    background:#FBF1E2;
+    border:1px dashed var(--amber);
+    border-radius:10px;
+    padding:14px 18px;
+    margin:0 0 18px;
+    font-size:0.92rem;
+    color:#5a3c14;
+    overflow-x:auto;
+    line-height:1.7;
+  }
+  .formula .label{
+    display:inline-block;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    background:var(--amber);
+    color:#fff;
+    padding:2px 8px;
+    border-radius:5px;
+    margin-bottom:8px;
+  }
+
+  /* PNQ state blocks */
+  .state-block{
+    border-left:4px solid var(--rule-strong);
+    padding:4px 0 4px 16px;
+    margin:0 0 18px;
+  }
+  .state-block.positive{border-left-color:var(--green);}
+  .state-block.negative{border-left-color:var(--red);}
+  .state-block.question{border-left-color:var(--amber);}
+  .state-title{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-weight:700;
+    font-size:0.85rem;
+    margin-bottom:8px;
+  }
+  .state-block.positive .state-title{color:var(--green);}
+  .state-block.negative .state-title{color:var(--red);}
+  .state-block.question .state-title{color:var(--amber-deep);}
+
+  /* examples */
+  .examples{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin:0 0 6px;
+  }
+  .example{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--amber);
+    border-radius:8px;
+    padding:10px 14px;
+    font-size:0.95rem;
+  }
+  .example .en{font-weight:500; color:var(--ink);}
+  .example .ru{color:var(--ink-soft); font-size:0.88rem; margin-top:2px;}
+
+  /* table for reflexive pronouns */
+  .grammar-table{
+    width:100%;
+    border-collapse:collapse;
+    margin:0 0 20px;
+    font-size:0.95rem;
+    overflow:hidden;
+    border-radius:10px;
+    border:1px solid var(--rule);
+  }
+  .grammar-table th, .grammar-table td{
+    padding:10px 14px;
+    text-align:left;
+    border-bottom:1px solid var(--rule);
+  }
+  .grammar-table th{
+    background:#EFE6D4;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:0.82rem;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--amber-deep);
+  }
+  .grammar-table tr:last-child td{border-bottom:none;}
+  .grammar-table tr:nth-child(even) td{background:rgba(200,118,42,0.04);}
+
+  .exceptions-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .exception-card{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .exception-card .verb{
+    font-weight:700;
+    color:var(--amber-deep);
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.88rem;
+  }
+  .exception-card .mean{color:var(--ink-soft); font-size:0.85rem; margin:2px 0 8px;}
+  .exception-card .ex{font-size:0.9rem;}
+
+  .divider{
+    border:none;
+    border-top:1px dashed var(--rule-strong);
+    margin:28px 0;
+  }
+
+  .keyword-pills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.82rem;
+    background:rgba(91,122,94,0.12);
+    color:var(--green);
+    border:1px solid rgba(91,122,94,0.3);
+    padding:4px 11px;
+    border-radius:30px;
+  }
+
+  /* back to top */
+  .top-link{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.82rem;
+    color:var(--ink-soft);
+    text-decoration:none;
+    margin-top:6px;
+  }
+  .top-link:hover{color:var(--amber-deep);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    background:var(--paper-raised);
+    padding:34px 22px 38px;
+  }
+  .footer-inner{
+    max-width:1080px;
+    margin:0 auto;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:18px;
+    align-items:center;
+  }
+  .footer-brand{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1rem;
+  }
+  .footer-credits{
+    display:flex;
+    flex-wrap:wrap;
+    gap:22px;
+    font-size:0.88rem;
+    color:var(--ink-soft);
+  }
+  .footer-credits .role{
+    text-transform:uppercase;
+    font-size:0.68rem;
+    letter-spacing:0.08em;
+    color:var(--amber-deep);
+    display:block;
+    margin-bottom:2px;
+  }
+  .footer-note{
+    width:100%;
+    text-align:center;
+    font-size:0.76rem;
+    color:var(--ink-soft);
+    margin-top:18px;
+    padding-top:16px;
+    border-top:1px dashed var(--rule-strong);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:600px){
+    .hero{padding:38px 16px 22px;}
+    .topic{padding:30px 16px 30px;}
+    main{padding:8px 14px 60px;}
+    .topic::before{left:16px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition-duration:0.001ms !important; animation-duration:0.001ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="burger-btn" id="burgerBtn" aria-label="Открыть меню тем" aria-expanded="false" aria-controls="navDrawer">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">
+      Grammar<span class="accent">Notebook</span>
+      <span class="brand-sub">13 тем по английской грамматике</span>
+    </div>
+  </div>
+</header>
+
+<div class="nav-overlay" id="navOverlay"></div>
+
+<nav class="nav-drawer" id="navDrawer" aria-label="Навигация по темам">
+  <div class="nav-drawer-head">
+    <div>
+      <h2>Содержание</h2>
+      <p>Выберите тему для перехода</p>
+    </div>
+    <button class="nav-close" id="navClose" aria-label="Закрыть меню">×</button>
+  </div>
+  <ul class="nav-list" id="navList">
+    <li><a href="#topic-1"><span class="nav-num">01</span> Present Continuous for Future</a></li>
+    <li><a href="#topic-2"><span class="nav-num">02</span> Present Simple for Future</a></li>
+    <li><a href="#topic-3"><span class="nav-num">03</span> Passive Voice</a></li>
+    <li><a href="#topic-4"><span class="nav-num">04</span> Reflexive Pronouns</a></li>
+    <li><a href="#topic-5"><span class="nav-num">05</span> Present Perfect</a></li>
+    <li><a href="#topic-6"><span class="nav-num">06</span> Past Perfect</a></li>
+    <li><a href="#topic-7"><span class="nav-num">07</span> After / Before / As soon as</a></li>
+    <li><a href="#topic-8"><span class="nav-num">08</span> Too / Enough</a></li>
+    <li><a href="#topic-9"><span class="nav-num">09</span> Future Simple (Revision) + May/Might</a></li>
+    <li><a href="#topic-10"><span class="nav-num">10</span> Defining Relative Clauses</a></li>
+    <li><a href="#topic-11"><span class="nav-num">11</span> Conditionals 0, 1, 2</a></li>
+    <li><a href="#topic-12"><span class="nav-num">12</span> Gerund &amp; Infinitive</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <span class="hero-tag">● 12 грамматических тем</span>
+  <h1>Тетрадь по английской грамматике</h1>
+  <p class="lead">Все формулы, правила и примеры — в одном месте. Открой бургер-меню сверху или нажми на тему ниже, чтобы перейти прямо к ней.</p>
+  <div class="quick-grid">
+    <a href="#topic-1"><span class="nav-num">01</span> Present Cont. Future</a>
+    <a href="#topic-2"><span class="nav-num">02</span> Present Simple Future</a>
+    <a href="#topic-3"><span class="nav-num">03</span> Passive Voice</a>
+    <a href="#topic-4"><span class="nav-num">04</span> Reflexive Pronouns</a>
+    <a href="#topic-5"><span class="nav-num">05</span> Present Perfect</a>
+    <a href="#topic-6"><span class="nav-num">06</span> Past Perfect</a>
+    <a href="#topic-7"><span class="nav-num">07</span> After/Before/As soon as</a>
+    <a href="#topic-8"><span class="nav-num">08</span> Too / Enough</a>
+    <a href="#topic-9"><span class="nav-num">09</span> Future + May/Might</a>
+    <a href="#topic-10"><span class="nav-num">10</span> Relative Clauses</a>
+    <a href="#topic-11"><span class="nav-num">11</span> Conditionals 0,1,2</a>
+    <a href="#topic-12"><span class="nav-num">12</span> Gerund &amp; Infinitive</a>
+  </div>
+</div>
+
+<main>
+
+  <!-- TOPIC 1 -->
+  <section class="topic" id="topic-1" data-num="01">
+    <h2>Present Continuous for Future</h2>
+
+    <h4 class="sub">Использование:</h4>
+    <p>Present Continuous обычно используется для действий, которые происходят сейчас, но также может использоваться для будущих личных планов и договорённостей.</p>
+    <p class="note">Используется, когда человек уже решил что-то сделать, и план конкретный.</p>
+
+    <h3>Формула</h3>
+
+    <div class="state-block positive">
+      <div class="state-title">(+) Positive</div>
+      <div class="formula">S + am/is/are + V-ing + C + M</div>
+      <p style="margin-bottom:14px; font-size:0.88rem;">S — subject (кто? подлежащее) · C — complement/object (дополнение) · M — modifier (время, место и т.д.)</p>
+      <div class="examples">
+        <div class="example"><div class="en">I am meeting my friend tomorrow.</div><div class="ru">Я встречаюсь с другом завтра.</div></div>
+        <div class="example"><div class="en">She is visiting London next week.</div><div class="ru">Она посещает Лондон на следующей неделе.</div></div>
+        <div class="example"><div class="en">Aziza and Sevara are organizing a party on Sunday.</div><div class="ru">Азиза и Севара организуют вечеринку в воскресенье.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block negative">
+      <div class="state-title">(−) Negative</div>
+      <div class="formula">S + am/is/are + not + V-ing + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">I am not sitting now.</div><div class="ru">Я сейчас не сижу.</div></div>
+        <div class="example"><div class="en">She is not coming tomorrow.</div><div class="ru">Она не приходит завтра.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block question">
+      <div class="state-title">(?) Question</div>
+      <div class="formula">Am/Is/Are + S + V-ing + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Are you eating now?</div><div class="ru">Ты сейчас кушаешь?</div></div>
+        <div class="example"><div class="en">Are you doing your homework?</div><div class="ru">Ты делаешь домашнее задание?</div></div>
+        <div class="example"><div class="en">Is he meeting his teacher tomorrow?</div><div class="ru">Он встречается со своим учителем завтра?</div></div>
+      </div>
+    </div>
+    <a class="top-link" href="#topic-1">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 2 -->
+  <section class="topic" id="topic-2" data-num="02">
+    <h2>Present Simple for Future</h2>
+
+    <h4 class="sub">Использование:</h4>
+    <p>Present Simple используется для будущего, когда мы говорим о:</p>
+    <ul class="usage-list">
+      <li>расписаниях;</li>
+      <li>официальных событиях;</li>
+      <li>транспорте;</li>
+      <li>уроках;</li>
+      <li>программах;</li>
+      <li>мероприятиях.</li>
+    </ul>
+    <p class="note">Это не личный план, а установленный график.</p>
+
+    <h3>Формула</h3>
+
+    <div class="state-block positive">
+      <div class="state-title">(+) Positive</div>
+      <div class="formula">I/You/We/They + V1 + C + M<br>He/She/It + V(s/es/ies) + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">The train arrives at 6 o'clock.</div><div class="ru">Поезд прибывает в 6 часов.</div></div>
+        <div class="example"><div class="en">The lesson starts at 9 a.m.</div><div class="ru">Урок начинается в 9 утра.</div></div>
+        <div class="example"><div class="en">The movie begins at 7 p.m.</div><div class="ru">Фильм начинается в 7 вечера.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block negative">
+      <div class="state-title">(−) Negative</div>
+      <div class="formula">I/You/We/They + do not (don't) + V1 + C + M<br>He/She/It + does not (doesn't) + V1 + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">The train doesn't leave at 5.</div><div class="ru">Поезд не отправляется в 5.</div></div>
+        <div class="example"><div class="en">She doesn't study on Monday.</div><div class="ru">Она не учится в понедельник.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block question">
+      <div class="state-title">(?) General Question</div>
+      <div class="formula">Do + I/you/we/they + V1 + C + M?<br>Does + he/she/it + V1 + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Do you have lessons tomorrow?</div><div class="ru">У тебя есть уроки завтра?</div></div>
+        <div class="example"><div class="en">Does the train arrive at 6?</div><div class="ru">Поезд прибывает в 6?</div></div>
+      </div>
+    </div>
+
+    <h3>Special Question</h3>
+    <div class="formula">Question word + do/does + S + V1 + C + M?</div>
+    <div class="examples">
+      <div class="example"><div class="en">Where does the lesson start?</div><div class="ru">Где начинается урок?</div></div>
+      <div class="example"><div class="en">What time does your class finish?</div><div class="ru">Во сколько заканчивается твой урок?</div></div>
+    </div>
+    <a class="top-link" href="#topic-2">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 3 -->
+  <section class="topic" id="topic-3" data-num="03">
+    <h2>Passive Voice (Страдательный залог)</h2>
+
+    <h4 class="sub">Использование:</h4>
+    <p>Passive Voice используется, когда:</p>
+    <ul class="usage-list">
+      <li>действие важнее, чем человек, который сделал действие;</li>
+      <li>неизвестно, кто сделал действие;</li>
+      <li>исполнитель не важен.</li>
+    </ul>
+
+    <h3>Сравнение</h3>
+    <div class="state-block" style="border-left-color:var(--ink-soft);">
+      <div class="state-title" style="color:var(--ink);">Active</div>
+      <div class="example" style="margin-bottom:10px;"><div class="en">I clean my room every day.</div><div class="ru">Я убираю свою комнату каждый день.</div></div>
+      <div class="formula" style="margin-bottom:0;">S + V + O + M</div>
+    </div>
+    <div class="state-block" style="border-left-color:var(--amber);">
+      <div class="state-title" style="color:var(--amber-deep);">Passive</div>
+      <div class="example" style="margin-bottom:10px;"><div class="en">My room is cleaned every day.</div><div class="ru">Моя комната убирается каждый день.</div></div>
+      <div class="formula" style="margin-bottom:0;">O + be + V3 + M</div>
+    </div>
+
+    <h3>Present Passive</h3>
+    <div class="state-block positive">
+      <div class="state-title">(+)</div>
+      <div class="formula">O + am/is/are + V3 + C + M + (by agent)</div>
+      <div class="examples">
+        <div class="example"><div class="en">The painting is displayed in the main hall.</div><div class="ru">Картина выставляется в главном зале.</div></div>
+        <div class="example"><div class="en">Our room is cleaned every day.</div><div class="ru">Наша комната убирается каждый день.</div></div>
+      </div>
+    </div>
+    <div class="state-block negative">
+      <div class="state-title">Отрицание</div>
+      <div class="formula">O + am/is/are + not + V3 + C + M + (by agent)</div>
+      <div class="examples">
+        <div class="example"><div class="en">BMW cars are not produced in Uzbekistan.</div><div class="ru">BMW машины не производятся в Узбекистане.</div></div>
+      </div>
+    </div>
+    <div class="state-block question">
+      <div class="state-title">Вопрос</div>
+      <div class="formula">Am/Is/Are + O + V3 + C + M + (by agent)?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Are flowers watered every morning by gardeners?</div><div class="ru">Цветы поливаются каждое утро садовниками?</div></div>
+      </div>
+    </div>
+
+    <h3>Past Passive</h3>
+    <p>Используется, когда действие было сделано в прошлом.</p>
+    <div class="state-block positive">
+      <div class="state-title">(+)</div>
+      <div class="formula">O + was/were + V3 + C + M + (by agent)</div>
+      <div class="examples">
+        <div class="example"><div class="en">The door was opened yesterday.</div><div class="ru">Дверь была открыта вчера.</div></div>
+        <div class="example"><div class="en">Words were learnt by students.</div><div class="ru">Слова были выучены учениками.</div></div>
+      </div>
+    </div>
+    <div class="state-block negative">
+      <div class="state-title">Отрицание</div>
+      <div class="formula">O + was/were + not + V3 + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">Words weren't learnt by the students.</div><div class="ru">Слова не были выучены учениками.</div></div>
+      </div>
+    </div>
+    <div class="state-block question">
+      <div class="state-title">Вопрос</div>
+      <div class="formula">Was/Were + O + V3 + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Was the fence painted by the farmer?</div><div class="ru">Забор был покрашен фермером?</div></div>
+      </div>
+    </div>
+
+    <h3>Future Passive</h3>
+    <p>Используется для действий в будущем.</p>
+    <div class="state-block positive">
+      <div class="state-title">(+)</div>
+      <div class="formula">O + will be + V3 + C + M + (by agent)</div>
+      <div class="examples">
+        <div class="example"><div class="en">The picture will be drawn tomorrow.</div><div class="ru">Картина будет нарисована завтра.</div></div>
+      </div>
+    </div>
+    <div class="state-block negative">
+      <div class="state-title">Отрицание</div>
+      <div class="formula">O + will not be + V3 + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">The work will not be finished today.</div><div class="ru">Работа не будет закончена сегодня.</div></div>
+      </div>
+    </div>
+    <div class="state-block question">
+      <div class="state-title">Вопрос</div>
+      <div class="formula">Will + O + be + V3 + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Will the picture be drawn by you tomorrow?</div><div class="ru">Картина будет нарисована тобой завтра?</div></div>
+      </div>
+    </div>
+    <a class="top-link" href="#topic-3">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 4 -->
+  <section class="topic" id="topic-4" data-num="04">
+    <h2>Reflexive Pronouns (Возвратные местоимения)</h2>
+    <p>Используются, когда действие направлено на самого человека.</p>
+
+    <table class="grammar-table">
+      <thead>
+        <tr><th>Subject</th><th>Reflexive</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>I</td><td>myself</td></tr>
+        <tr><td>You</td><td>yourself</td></tr>
+        <tr><td>He</td><td>himself</td></tr>
+        <tr><td>She</td><td>herself</td></tr>
+        <tr><td>It</td><td>itself</td></tr>
+        <tr><td>We</td><td>ourselves</td></tr>
+        <tr><td>They</td><td>themselves</td></tr>
+      </tbody>
+    </table>
+
+    <div class="examples" style="margin-bottom:20px;">
+      <div class="example"><div class="en">I cut myself.</div><div class="ru">Я порезал себя.</div></div>
+      <div class="example"><div class="en">She hurt herself.</div><div class="ru">Она повредила себя.</div></div>
+      <div class="example"><div class="en">They made themselves a cake.</div><div class="ru">Они сделали себе торт.</div></div>
+    </div>
+
+    <h3>By + reflexive pronoun</h3>
+    <p>Используется в значении: <strong>сам / сама / самостоятельно / без помощи</strong></p>
+    <div class="formula">by + myself/yourself/himself/herself/itself/ourselves/themselves</div>
+    <div class="examples" style="margin-bottom:20px;">
+      <div class="example"><div class="en">I repaired the bike by myself.</div><div class="ru">Я сам починил велосипед.</div></div>
+      <div class="example"><div class="en">She solved the test by herself.</div><div class="ru">Она сама решила тест.</div></div>
+      <div class="example"><div class="en">He travelled by himself.</div><div class="ru">Он путешествовал один.</div></div>
+    </div>
+
+    <h3>Исключения</h3>
+    <p>После этих глаголов обычно НЕ используем reflexive pronouns:</p>
+    <div class="exceptions-grid">
+      <div class="exception-card">
+        <div class="verb">feel</div>
+        <div class="mean">чувствовать</div>
+        <div class="ex">I feel good.</div>
+      </div>
+      <div class="exception-card">
+        <div class="verb">wash</div>
+        <div class="mean">мыться</div>
+        <div class="ex">I wash every morning.</div>
+      </div>
+      <div class="exception-card">
+        <div class="verb">dress</div>
+        <div class="mean">одеваться</div>
+        <div class="ex">I dress quickly.</div>
+      </div>
+      <div class="exception-card">
+        <div class="verb">shave</div>
+        <div class="mean">бриться</div>
+        <div class="ex">I shave every day.</div>
+      </div>
+      <div class="exception-card">
+        <div class="verb">relax</div>
+        <div class="mean">отдыхать</div>
+        <div class="ex">I relax after school.</div>
+      </div>
+      <div class="exception-card">
+        <div class="verb">take a shower</div>
+        <div class="mean">принимать душ</div>
+        <div class="ex">I take a shower every evening.</div>
+      </div>
+    </div>
+    <a class="top-link" href="#topic-4">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 5 -->
+  <section class="topic" id="topic-5" data-num="05">
+    <h2>Present Perfect</h2>
+
+    <h4 class="sub">Использование:</h4>
+    <p>Present Perfect используется, когда:</p>
+    <ul class="usage-list">
+      <li>действие произошло в прошлом, но результат важен сейчас;</li>
+      <li>время действия неизвестно или не указано;</li>
+      <li>действие началось в прошлом и продолжается до настоящего.</li>
+    </ul>
+
+    <p>Часто используются слова:</p>
+    <div class="keyword-pills">
+      <span class="pill">already — уже</span>
+      <span class="pill">just — только что</span>
+      <span class="pill">yet — уже/ещё</span>
+      <span class="pill">ever — когда-либо</span>
+      <span class="pill">never — никогда</span>
+      <span class="pill">since — с какого момента</span>
+      <span class="pill">for — на протяжении</span>
+    </div>
+
+    <h3>Формула</h3>
+    <div class="state-block positive">
+      <div class="state-title">(+) Positive</div>
+      <div class="formula">S + have/has + V3 + C + M<br>I/You/We/They + have + V3<br>He/She/It + has + V3</div>
+      <div class="examples">
+        <div class="example"><div class="en">I have already bought bread.</div><div class="ru">Я уже купил хлеб.</div></div>
+        <div class="example"><div class="en">She has finished her homework.</div><div class="ru">Она закончила домашнее задание.</div></div>
+        <div class="example"><div class="en">They have visited London.</div><div class="ru">Они посетили Лондон.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block negative">
+      <div class="state-title">(−) Negative</div>
+      <div class="formula">S + have/has + not + V3 + C + M<br>have not = haven't · has not = hasn't</div>
+      <div class="examples">
+        <div class="example"><div class="en">I haven't seen this movie.</div><div class="ru">Я не видел этот фильм.</div></div>
+        <div class="example"><div class="en">He hasn't finished his work.</div><div class="ru">Он не закончил свою работу.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block question">
+      <div class="state-title">(?) Question</div>
+      <div class="formula">Have/Has + S + V3 + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Have you washed your hands yet?</div><div class="ru">Ты уже помыл руки?</div></div>
+        <div class="example"><div class="en">Has she done her homework?</div><div class="ru">Она сделала домашнее задание?</div></div>
+      </div>
+    </div>
+
+    <h3>Since / For</h3>
+    <p><strong>Since</strong> = с какого момента</p>
+    <div class="formula">since + точка начала</div>
+    <div class="examples" style="margin-bottom:20px;">
+      <div class="example"><div class="en">I have lived here since 2021.</div><div class="ru">Я живу здесь с 2021 года.</div></div>
+      <div class="example"><div class="en">She has studied English since childhood.</div><div class="ru">Она изучает английский с детства.</div></div>
+    </div>
+
+    <p><strong>For</strong> = на протяжении периода времени</p>
+    <div class="formula">for + период времени</div>
+    <div class="examples">
+      <div class="example"><div class="en">I have lived here for 5 years.</div><div class="ru">Я живу здесь уже 5 лет.</div></div>
+      <div class="example"><div class="en">He has worked here for two months.</div><div class="ru">Он работает здесь два месяца.</div></div>
+    </div>
+    <a class="top-link" href="#topic-5">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 6 -->
+  <section class="topic" id="topic-6" data-num="06">
+    <h2>Past Perfect</h2>
+
+    <h4 class="sub">Использование:</h4>
+    <p>Past Perfect показывает действие, которое произошло раньше другого действия в прошлом.</p>
+    <p class="note">Если в прошлом было два действия: 1-е действие → <strong>Past Perfect</strong>, 2-е действие → <strong>Past Simple</strong>.</p>
+
+    <div class="example" style="margin-bottom:8px;">
+      <div class="en">When I arrived, they had left.</div>
+      <div class="ru">Когда я пришёл, они уже ушли.</div>
+    </div>
+    <p style="font-size:0.88rem; margin-bottom:24px;">Сначала они ушли → Past Perfect. Потом я пришёл → Past Simple.</p>
+
+    <h3>Формула</h3>
+    <div class="state-block positive">
+      <div class="state-title">(+)</div>
+      <div class="formula">S + had + V3 + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">She had finished her homework before dinner.</div><div class="ru">Она закончила домашнее задание до ужина.</div></div>
+        <div class="example"><div class="en">We had started the lesson before the teacher came.</div><div class="ru">Мы начали урок до того, как учитель пришёл.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block negative">
+      <div class="state-title">(−)</div>
+      <div class="formula">S + had not + V3 + C + M<br>had not = hadn't</div>
+      <div class="examples">
+        <div class="example"><div class="en">I hadn't seen him before.</div><div class="ru">Я раньше его не видел.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block question">
+      <div class="state-title">(?)</div>
+      <div class="formula">Had + S + V3 + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Had you finished your work before the lesson?</div><div class="ru">Ты закончил работу до урока?</div></div>
+      </div>
+    </div>
+    <a class="top-link" href="#topic-6">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 7 -->
+  <section class="topic" id="topic-7" data-num="07">
+    <h2>After / Before / As soon as</h2>
+    <p>Эти слова используются, чтобы показать порядок действий в прошлом.</p>
+
+    <h3>After</h3>
+    <p>Значение: <strong>после того, как</strong></p>
+    <div class="formula">After + Past Perfect, Past Simple</div>
+    <div class="example" style="margin-bottom:8px;">
+      <div class="en">After our teacher had checked our homework, we went home.</div>
+      <div class="ru">После того, как учитель проверил домашнюю работу, мы пошли домой.</div>
+    </div>
+    <p style="font-size:0.88rem; margin-bottom:24px;">Teacher checked homework → Past Perfect. We went home → Past Simple.</p>
+
+    <h3>Before</h3>
+    <p>Значение: <strong>до того, как</strong></p>
+    <div class="formula">Before + Past Simple, Past Perfect<br>или<br>Past Perfect + before + Past Simple</div>
+    <div class="examples" style="margin-bottom:24px;">
+      <div class="example"><div class="en">Before she went to school, she had eaten breakfast.</div><div class="ru">До школы она уже позавтракала.</div></div>
+      <div class="example"><div class="en">He had finished his work before he went outside.</div><div class="ru">Он закончил работу до того, как вышел.</div></div>
+    </div>
+
+    <h3>As soon as</h3>
+    <p>Значение: <strong>как только</strong></p>
+    <div class="formula">As soon as + Past Perfect, Past Simple</div>
+    <div class="example">
+      <div class="en">As soon as the teacher had explained, students started their task.</div>
+      <div class="ru">Как только учитель объяснил, ученики начали задание.</div>
+    </div>
+    <a class="top-link" href="#topic-7">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 8 -->
+  <section class="topic" id="topic-8" data-num="08">
+    <h2>Too / Enough</h2>
+
+    <h3>Too</h3>
+    <p>Значение: <strong>слишком</strong></p>
+
+    <div class="formula"><span class="label">формула</span><br>too + adjective</div>
+    <div class="example" style="margin-bottom:18px;">
+      <div class="en">It is too cold to swim.</div>
+      <div class="ru">Слишком холодно, чтобы плавать.</div>
+    </div>
+
+    <div class="formula"><span class="label">формула</span><br>too much + uncountable noun</div>
+    <p style="font-size:0.88rem; margin-bottom:10px;">Слишком много (неисчисляемое)</p>
+    <div class="example" style="margin-bottom:18px;">
+      <div class="en">There is too much sugar in coffee.</div>
+      <div class="ru">В кофе слишком много сахара.</div>
+    </div>
+
+    <div class="formula"><span class="label">формула</span><br>too many + countable noun</div>
+    <p style="font-size:0.88rem; margin-bottom:10px;">Слишком много (исчисляемое)</p>
+    <div class="example" style="margin-bottom:24px;">
+      <div class="en">There are too many people here.</div>
+      <div class="ru">Здесь слишком много людей.</div>
+    </div>
+
+    <h3>Enough</h3>
+    <p>Значение: <strong>достаточно</strong></p>
+
+    <div class="formula"><span class="label">формула</span><br>adjective + enough</div>
+    <div class="example" style="margin-bottom:18px;">
+      <div class="en">He is old enough to drive.</div>
+      <div class="ru">Он достаточно взрослый, чтобы водить.</div>
+    </div>
+
+    <div class="formula"><span class="label">формула</span><br>enough + noun</div>
+    <div class="example">
+      <div class="en">We have enough time.</div>
+      <div class="ru">У нас достаточно времени.</div>
+    </div>
+    <a class="top-link" href="#topic-8">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 9 -->
+  <section class="topic" id="topic-9" data-num="09">
+    <h2>Future Simple (Revision) + May/Might</h2>
+
+    <h3>Future Simple</h3>
+    <p>Используется для:</p>
+    <ul class="usage-list">
+      <li>решений в момент речи;</li>
+      <li>обещаний;</li>
+      <li>предложений;</li>
+      <li>предсказаний.</li>
+    </ul>
+
+    <div class="state-block positive">
+      <div class="state-title">(+)</div>
+      <div class="formula">S + will + V1 + C + M</div>
+      <div class="examples">
+        <div class="example"><div class="en">I will help you.</div><div class="ru">Я помогу тебе.</div></div>
+        <div class="example"><div class="en">I think it will rain tomorrow.</div><div class="ru">Я думаю, завтра будет дождь.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block negative">
+      <div class="state-title">(−)</div>
+      <div class="formula">S + will not + V1 + C + M<br>will not = won't</div>
+      <div class="examples">
+        <div class="example"><div class="en">I won't go there.</div><div class="ru">Я не пойду туда.</div></div>
+      </div>
+    </div>
+
+    <div class="state-block question">
+      <div class="state-title">(?)</div>
+      <div class="formula">Will + S + V1 + C + M?</div>
+      <div class="examples">
+        <div class="example"><div class="en">Will you come tomorrow?</div><div class="ru">Ты придёшь завтра?</div></div>
+      </div>
+    </div>
+
+    <h3>Be going to</h3>
+    <p>Используется для:</p>
+    <ul class="usage-list">
+      <li>планов;</li>
+      <li>намерений;</li>
+      <li>решений, которые уже были приняты.</li>
+    </ul>
+    <div class="formula">S + am/is/are + going to + V1 + C + M</div>
+    <div class="examples" style="margin-bottom:24px;">
+      <div class="example"><div class="en">She is going to visit her cousin tomorrow.</div><div class="ru">Она собирается навестить кузину завтра.</div></div>
+      <div class="example"><div class="en">They are going to play football.</div><div class="ru">Они собираются играть в футбол.</div></div>
+    </div>
+
+    <h3>May / Might</h3>
+    <p>Используются, когда что-то возможно.</p>
+    <div class="keyword-pills">
+      <span class="pill">may — возможно</span>
+      <span class="pill">might — возможно (меньше уверенности)</span>
+    </div>
+    <div class="formula">S + may/might + V1 + C + M</div>
+    <div class="examples">
+      <div class="example"><div class="en">She may come to the party.</div><div class="ru">Она может прийти на вечеринку.</div></div>
+      <div class="example"><div class="en">They might not go home.</div><div class="ru">Они, возможно, не пойдут домой.</div></div>
+    </div>
+    <a class="top-link" href="#topic-9">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 10 -->
+  <section class="topic" id="topic-10" data-num="10">
+    <h2>Defining Relative Clauses (Определительные придаточные предложения)</h2>
+
+    <h4 class="sub">Использование:</h4>
+    <p>Defining Relative Clauses используются, чтобы дать дополнительную информацию о человеке, предмете, месте или времени.</p>
+
+    <p>Обычно используются:</p>
+    <div class="keyword-pills">
+      <span class="pill">who — для людей</span>
+      <span class="pill">which — для вещей</span>
+      <span class="pill">that — для людей и вещей</span>
+      <span class="pill">where — для мест</span>
+      <span class="pill">when — для времени</span>
+      <span class="pill">whose — чей/чья/чьё</span>
+    </div>
+
+    <h3>Who</h3>
+    <p>Используется для людей.</p>
+    <div class="formula">Person + who + verb + information</div>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">The man who called you is my uncle.</div><div class="ru">Мужчина, который позвонил тебе, — мой дядя.</div></div>
+      <div class="example"><div class="en">The girl who studies English is my friend.</div><div class="ru">Девушка, которая изучает английский, — моя подруга.</div></div>
+    </div>
+
+    <h3>Which</h3>
+    <p>Используется для вещей и животных.</p>
+    <div class="formula">Thing + which + subject + verb</div>
+    <div class="example" style="margin-bottom:22px;">
+      <div class="en">The book which I bought yesterday is interesting.</div>
+      <div class="ru">Книга, которую я купил вчера, интересная.</div>
+    </div>
+
+    <h3>That</h3>
+    <p>Используется вместо who и which. Можно использовать для людей и вещей.</p>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">The dog that is barking is mine.</div><div class="ru">Собака, которая лает, моя.</div></div>
+      <div class="example"><div class="en">The movie that we watched was great.</div><div class="ru">Фильм, который мы посмотрели, был отличным.</div></div>
+    </div>
+
+    <h3>Where</h3>
+    <p>Используется для мест.</p>
+    <div class="example" style="margin-bottom:22px;">
+      <div class="en">This is the restaurant where we met.</div>
+      <div class="ru">Это ресторан, где мы встретились.</div>
+    </div>
+
+    <h3>When</h3>
+    <p>Используется для времени.</p>
+    <div class="example" style="margin-bottom:22px;">
+      <div class="en">I remember the day when I graduated.</div>
+      <div class="ru">Я помню день, когда я закончил школу.</div>
+    </div>
+
+    <h3>Whose</h3>
+    <p>Используется для принадлежности. Значение: <strong>чей / чья / чьё</strong></p>
+    <div class="example">
+      <div class="en">The girl whose phone rang was sad.</div>
+      <div class="ru">Девочка, чей телефон зазвонил, была грустной.</div>
+    </div>
+    <a class="top-link" href="#topic-10">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 11 -->
+  <section class="topic" id="topic-11" data-num="11">
+    <h2>Conditionals (Условные предложения)</h2>
+    <p>Conditionals используются, когда мы говорим:</p>
+    <ul class="usage-list">
+      <li>о фактах;</li>
+      <li>о возможных ситуациях;</li>
+      <li>о воображаемых ситуациях.</li>
+    </ul>
+    <p>Есть: Zero Conditional, First Conditional, Second Conditional.</p>
+
+    <h3>Zero Conditional</h3>
+    <h4 class="sub">Использование:</h4>
+    <p>Используется для:</p>
+    <ul class="usage-list">
+      <li>фактов;</li>
+      <li>законов природы;</li>
+      <li>вещей, которые всегда происходят.</li>
+    </ul>
+    <div class="formula">If + S + Present Simple, S + Present Simple<br>или:<br>S + Present Simple + if + S + Present Simple</div>
+    <div class="examples" style="margin-bottom:24px;">
+      <div class="example"><div class="en">If you heat ice, it melts.</div><div class="ru">Если нагреть лёд, он тает.</div></div>
+      <div class="example"><div class="en">If it rains, the ground gets wet.</div><div class="ru">Если идёт дождь, земля становится мокрой.</div></div>
+      <div class="example"><div class="en">If you drink water, you feel better.</div><div class="ru">Если пьёшь воду, чувствуешь себя лучше.</div></div>
+    </div>
+
+    <h3>First Conditional</h3>
+    <h4 class="sub">Использование:</h4>
+    <p>Используется для реальных возможностей в будущем. Ситуация может произойти.</p>
+    <div class="formula">If + S + Present Simple, S + will + V1</div>
+    <div class="examples" style="margin-bottom:24px;">
+      <div class="example"><div class="en">If you study well, you will get good results.</div><div class="ru">Если ты хорошо учишься, ты получишь хорошие результаты.</div></div>
+      <div class="example"><div class="en">If I finish my homework, I will watch TV.</div><div class="ru">Если я закончу домашнюю работу, я посмотрю телевизор.</div></div>
+      <div class="example"><div class="en">If she comes early, we will start the lesson.</div><div class="ru">Если она придёт рано, мы начнём урок.</div></div>
+    </div>
+
+    <h3>Second Conditional</h3>
+    <h4 class="sub">Использование:</h4>
+    <p>Используется для:</p>
+    <ul class="usage-list">
+      <li>нереальных ситуаций;</li>
+      <li>мечтаний;</li>
+      <li>воображаемых ситуаций в настоящем или будущем.</li>
+    </ul>
+    <div class="formula">If + S + Past Simple, S + would + V1</div>
+    <div class="examples" style="margin-bottom:20px;">
+      <div class="example"><div class="en">If I had more time, I would learn Arabic.</div><div class="ru">Если бы у меня было больше времени, я бы выучил арабский.</div></div>
+      <div class="example"><div class="en">If I had $100,000, I would buy a car.</div><div class="ru">Если бы у меня было 100 000 долларов, я бы купил машину.</div></div>
+    </div>
+
+    <h4 class="sub">If I were you</h4>
+    <p>Значение: <strong>На твоём месте...</strong></p>
+    <div class="formula">If I were you, I would + V1</div>
+    <div class="example" style="margin-bottom:16px;">
+      <div class="en">If I were you, I would study harder.</div>
+      <div class="ru">На твоём месте я бы учился усерднее.</div>
+    </div>
+    <p class="note" style="font-size:0.88rem;">Важно: в Second Conditional часто используется <strong>were</strong> со всеми лицами: I were, He were, She were.</p>
+    <a class="top-link" href="#topic-11">↑ начало темы</a>
+  </section>
+
+  <!-- TOPIC 12 -->
+  <section class="topic" id="topic-12" data-num="12">
+    <h2>Gerund &amp; Infinitives</h2>
+
+    <h3>Gerund (Герундий)</h3>
+    <p>Gerund = V-ing. Используется как существительное. То есть действие становится предметом разговора.</p>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">Swimming is useful.</div><div class="ru">Плавание полезно.</div></div>
+      <div class="example"><div class="en">Reading helps me relax.</div><div class="ru">Чтение помогает мне расслабиться.</div></div>
+    </div>
+
+    <h4 class="sub">Gerund as Subject</h4>
+    <div class="formula">V-ing + verb + object</div>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">Running is good for health.</div><div class="ru">Бег полезен для здоровья.</div></div>
+      <div class="example"><div class="en">Learning English takes time.</div><div class="ru">Изучение английского занимает время.</div></div>
+    </div>
+
+    <h4 class="sub">Gerund after prepositions</h4>
+    <p>После предлогов используется V-ing:</p>
+    <div class="keyword-pills">
+      <span class="pill">at</span><span class="pill">in</span><span class="pill">on</span><span class="pill">of</span><span class="pill">about</span>
+    </div>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">She is good at drawing.</div><div class="ru">Она хорошо рисует.</div></div>
+      <div class="example"><div class="en">He is interested in learning languages.</div><div class="ru">Он заинтересован в изучении языков.</div></div>
+      <div class="example"><div class="en">They dream of travelling.</div><div class="ru">Они мечтают о путешествиях.</div></div>
+    </div>
+
+    <h4 class="sub">Gerund after verbs of liking/disliking</h4>
+    <p>После этих глаголов можно использовать V-ing:</p>
+    <div class="keyword-pills">
+      <span class="pill">like</span><span class="pill">love</span><span class="pill">hate</span><span class="pill">enjoy</span><span class="pill">don't mind</span><span class="pill">can't stand</span>
+    </div>
+    <div class="formula">Verb + V-ing</div>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">I enjoy reading books.</div><div class="ru">Мне нравится читать книги.</div></div>
+      <div class="example"><div class="en">She loves dancing.</div><div class="ru">Она любит танцевать.</div></div>
+      <div class="example"><div class="en">I can't stand waking up early.</div><div class="ru">Я терпеть не могу рано вставать.</div></div>
+    </div>
+
+    <h4 class="sub">Go + physical activities</h4>
+    <p>После go часто используется V-ing:</p>
+    <div class="keyword-pills">
+      <span class="pill">go swimming — плавать</span>
+      <span class="pill">go shopping — ходить по магазинам</span>
+      <span class="pill">go fishing — рыбачить</span>
+      <span class="pill">go running — бегать</span>
+    </div>
+    <div class="examples" style="margin-bottom:6px;">
+      <div class="example"><div class="en">We go swimming every summer.</div><div class="ru">Мы плаваем каждое лето.</div></div>
+      <div class="example"><div class="en">They went shopping yesterday.</div><div class="ru">Они ходили по магазинам вчера.</div></div>
+    </div>
+
+    <hr class="divider">
+
+    <h3>Infinitive</h3>
+    <p>Infinitive = to + V1. Используется: чтобы показать цель; после некоторых глаголов; после прилагательных.</p>
+
+    <h4 class="sub">Infinitive to explain purpose</h4>
+    <p>Значение: <strong>чтобы</strong></p>
+    <div class="formula">S + verb + to + V1</div>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">I went to the shop to buy water.</div><div class="ru">Я пошёл в магазин, чтобы купить воду.</div></div>
+      <div class="example"><div class="en">She studies hard to pass the exam.</div><div class="ru">Она усердно учится, чтобы сдать экзамен.</div></div>
+    </div>
+
+    <h4 class="sub">Infinitive after adjectives</h4>
+    <div class="formula">adjective + to + V1</div>
+    <div class="examples" style="margin-bottom:22px;">
+      <div class="example"><div class="en">It is important to be on time.</div><div class="ru">Важно быть вовремя.</div></div>
+      <div class="example"><div class="en">It is good to help people.</div><div class="ru">Хорошо помогать людям.</div></div>
+    </div>
+
+    <h4 class="sub">Infinitive after certain verbs</h4>
+    <p>Некоторые глаголы требуют to + V1:</p>
+    <div class="keyword-pills">
+      <span class="pill">want — хотеть</span>
+      <span class="pill">learn — учиться</span>
+      <span class="pill">decide — решить</span>
+      <span class="pill">agree — соглашаться</span>
+      <span class="pill">expect — ожидать</span>
+      <span class="pill">try — пытаться</span>
+      <span class="pill">would like — хотел бы</span>
+    </div>
+    <div class="formula">S + verb + to + V1</div>
+    <div class="examples" style="margin-bottom:24px;">
+      <div class="example"><div class="en">I want to become a doctor.</div><div class="ru">Я хочу стать врачом.</div></div>
+      <div class="example"><div class="en">She decided to study English.</div><div class="ru">Она решила изучать английский.</div></div>
+      <div class="example"><div class="en">They would like to travel.</div><div class="ru">Они хотели бы путешествовать.</div></div>
+    </div>
+
+    <h3>Главное различие Gerund и Infinitive</h3>
+    <div class="state-block" style="border-left-color:var(--green);">
+      <div class="state-title" style="color:var(--green);">Gerund (V-ing) → действие как идея/занятие</div>
+      <div class="example"><div class="en">I like swimming.</div><div class="ru">Мне нравится плавание.</div></div>
+    </div>
+    <div class="state-block" style="border-left-color:var(--amber);">
+      <div class="state-title" style="color:var(--amber-deep);">Infinitive (to + V1) → цель, желание, решение</div>
+      <div class="example"><div class="en">I want to swim.</div><div class="ru">Я хочу плавать.</div></div>
+    </div>
+    <a class="top-link" href="#topic-12">↑ начало темы</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">Grammar<span style="color:var(--amber-deep);">Notebook</span></div>
+    <div class="footer-credits">
+      <div><span class="role">Coding</span>Farruh</div>
+      <div><span class="role">Themes</span>Moxinur</div>
+    </div>
+    <div class="footer-note">Авторы этого сайта: Coding — Farruh, Themes — Moxinur</div>
+  </div>
+</footer>
+
+<script>
+  const burgerBtn = document.getElementById('burgerBtn');
+  const navDrawer = document.getElementById('navDrawer');
+  const navOverlay = document.getElementById('navOverlay');
+  const navClose = document.getElementById('navClose');
+  const navLinks = document.querySelectorAll('.nav-list a');
+
+  function openNav(){
+    navDrawer.classList.add('open');
+    navOverlay.classList.add('show');
+    burgerBtn.classList.add('open');
+    burgerBtn.setAttribute('aria-expanded','true');
+  }
+  function closeNav(){
+    navDrawer.classList.remove('open');
+    navOverlay.classList.remove('show');
+    burgerBtn.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded','false');
+  }
+  burgerBtn.addEventListener('click', () => {
+    navDrawer.classList.contains('open') ? closeNav() : openNav();
+  });
+  navClose.addEventListener('click', closeNav);
+  navOverlay.addEventListener('click', closeNav);
+  navLinks.forEach(link => link.addEventListener('click', closeNav));
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') closeNav();
+  });
+
+  // highlight active section in nav while scrolling
+  const sections = document.querySelectorAll('.topic');
+  const linkMap = {};
+  navLinks.forEach(l => linkMap[l.getAttribute('href').slice(1)] = l);
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = linkMap[entry.target.id];
+      if(!link) return;
+      if(entry.isIntersecting){
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
